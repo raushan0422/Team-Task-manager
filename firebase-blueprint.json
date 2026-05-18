@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role-based access information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the user." },
+        "email": { "type": "string", "description": "User's email address." },
+        "displayName": { "type": "string", "description": "User's full name." },
+        "photoURL": { "type": "string", "description": "URL to the user's profile picture." },
+        "role": { "type": "string", "enum": ["admin", "member"], "description": "User's role in the system." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user was created." }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A project containing multiple tasks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the project." },
+        "name": { "type": "string", "description": "Name of the project." },
+        "description": { "type": "string", "description": "Description of the project's goals." },
+        "ownerId": { "type": "string", "description": "UID of the project owner (Admin)." },
+        "memberIds": { "type": "array", "description": "List of UIDs for team members assigned to this project." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the project was created." }
+      },
+      "required": ["name", "ownerId", "memberIds"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A specific task within a project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the task." },
+        "projectId": { "type": "string", "description": "ID of the parent project." },
+        "title": { "type": "string", "description": "Title of the task." },
+        "description": { "type": "string", "description": "Detailed description of the task." },
+        "assignedTo": { "type": "string", "description": "UID of the user assigned to this task." },
+        "status": { "type": "string", "enum": ["todo", "in-progress", "review", "done"], "description": "Current status of the task." },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"], "description": "Priority level." },
+        "dueDate": { "type": "string", "format": "date-time", "description": "Target completion date." },
+        "createdBy": { "type": "string", "description": "UID of the user who created the task." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the task was created." }
+      },
+      "required": ["projectId", "title", "status", "priority", "createdBy"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and roles."
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Project metadata."
+    },
+    "/projects/{projectId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Tasks associated with a specific project."
+    }
+  }
+}

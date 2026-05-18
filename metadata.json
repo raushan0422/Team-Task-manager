@@ -1,0 +1,8 @@
+{
+  "name": "TeamSync",
+  "description": "A comprehensive team task management platform with role-based access, project tracking, and dashboard analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
